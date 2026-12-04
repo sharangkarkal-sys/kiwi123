@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu Jaanta Nahi KYC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: simple English-led Hinglish, one short line per screen. IDEA: a personal KYC card, answered once, worded four ways.
+   PICTURE: the card itself; fanned on a game-show stage, one card per group with a send list, blurred for the friend.
+   COLOUR and TYPE: Kiwi pale green, Berry Green #81D829 as the signal, Seed Black stage, audience pastels as card frames. Sora.
+   LAYOUT: one phone column, one thing per screen, big tap tiles. */
+:root{color-scheme:light dark;--g:#81D829;--bg:light-dark(#F1FFD9,#141414);--paper:light-dark(#fff,#202020);--ink:light-dark(#111,#fff);--mut:light-dark(#5C6652,#B8C0AE);--line:light-dark(#E3EBD6,#333);--red:#E5484D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Sora,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,a{font:inherit;touch-action:manipulation}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.app{max-width:440px;margin:0 auto;padding:16px 18px 40px;min-height:100dvh}
+h1,h2{margin:0;letter-spacing:-.03em;text-wrap:balance}
+mark{background:var(--g);color:#000;border-radius:10px;padding:0 .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}.pri{background:var(--g);color:#000}.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ttl{font-size:30px;font-weight:800;line-height:1.1;margin:4px 0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="stage">
+<main class="app">
+
+<style>
+.top{display:flex;align-items:center;gap:12px;min-height:44px;margin-bottom:18px}
+.top .logo{height:20px;width:auto;color:var(--ink);flex:none}
+.back{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;flex:none}
+.bar{flex:1;display:flex;gap:5px}.bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--g)}
+</style>
+<header class="top">
+  <button class="back" id="back" aria-label="Back" hidden>←</button>
+  <svg class="logo" id="logo" viewBox="0 0 359.027 96.013" role="img" aria-label="Kiwi"><path fill="currentColor" d="M 137.112 32.383 C 137.304 31.394 138.288 30.583 139.296 30.583 L 166.767 30.583 C 167.775 30.583 168.443 31.394 168.249 32.383 L 156.224 94.213 C 156.031 95.202 155.048 96.012 154.04 96.012 L 88.304 96.01 C 87.296 96.01 85.833 95.487 85.054 94.846 L 48.072 64.457 C 47.294 63.816 47.336 62.826 48.168 62.255 L 92.752 31.624 C 93.582 31.054 95.088 30.587 96.096 30.587 L 130.758 30.587 C 131.766 30.587 131.91 31.054 131.08 31.624 L 87.279 61.715 C 86.448 62.286 86.405 63.277 87.184 63.918 L 123.529 93.778 C 124.308 94.418 125.103 94.132 125.297 93.142 L 137.112 32.383 Z M 159.122 0 C 150.052 0 141.389 6.216 139.899 13.892 C 138.274 21.568 144.501 27.781 153.571 27.781 C 162.641 27.781 171.171 21.568 172.796 13.892 C 174.284 6.216 168.194 0 159.122 0 Z M 287.67 30.583 C 286.662 30.583 285.408 31.288 284.885 32.149 L 266.487 62.402 C 265.963 63.263 265.302 63.175 265.02 62.209 L 256.299 32.343 C 256.017 31.375 254.959 30.583 253.951 30.583 L 239.613 30.583 C 238.605 30.583 237.31 31.261 236.735 32.09 L 215.673 62.462 C 215.098 63.291 214.454 63.162 214.243 62.176 L 207.841 32.376 C 207.63 31.39 206.631 30.583 205.622 30.583 L 176.39 30.583 C 175.382 30.583 174.775 31.378 175.043 32.351 L 192.079 94.244 C 192.347 95.217 193.391 96.012 194.399 96.012 L 217.266 96.012 C 218.274 96.012 219.599 95.356 220.209 94.553 L 238.023 71.154 C 238.633 70.351 239.417 70.469 239.762 71.417 L 248.116 94.291 C 248.462 95.238 249.57 96.013 250.579 96.013 L 273.446 96.013 C 274.454 96.013 275.735 95.325 276.292 94.485 L 317.585 32.114 C 318.142 31.272 317.773 30.585 316.765 30.585 L 287.67 30.585 L 287.67 30.583 Z M 345.131 0 C 336.062 0 327.396 6.216 325.905 13.892 C 324.282 21.568 330.509 27.781 339.58 27.781 C 348.649 27.781 357.18 21.568 358.803 13.892 C 360.292 6.216 354.201 0 345.131 0 Z M 311.094 94.213 C 310.902 95.202 311.57 96.012 312.578 96.012 L 340.047 96.012 C 341.055 96.012 342.037 95.202 342.231 94.213 L 354.254 32.383 C 354.445 31.394 353.778 30.583 352.77 30.583 L 325.303 30.583 C 324.295 30.583 323.313 31.394 323.119 32.383 L 311.094 94.213 Z M 38.374 96.01 C 39.382 96.01 40.366 95.2 40.56 94.211 L 46.271 65.113 C 46.465 64.123 45.945 63.781 45.113 64.351 L 0.539 94.971 C -0.291 95.542 -0.147 96.009 0.861 96.009 L 38.374 96.01 Z M 29.594 0.13 C 28.586 0.13 27.602 0.941 27.407 1.93 L 20.066 39.35 C 19.872 40.339 20.35 41.673 21.129 42.314 L 45.216 62.109 C 45.995 62.749 46.792 62.463 46.986 61.473 L 58.666 1.93 C 58.859 0.941 58.194 0.13 57.186 0.13 L 29.594 0.13 Z"/></svg>
+  <div class="bar" id="bar" hidden></div>
+</header>
+
+<style>
+/* game-show stage: only while the intro is on screen */
+body.stage{background:#0B0F07;color:#fff}body.stage .top .logo{color:#fff}
+.hero{position:relative;isolation:isolate}
+.beams{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.beam{position:absolute;top:-80px;width:220px;height:130vh;transform-origin:50% 0;background:linear-gradient(180deg,rgba(129,216,41,.5),rgba(129,216,41,.08) 60%,transparent);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(8px);opacity:.85;animation:bin .8s ease-out both,sweep 4.5s ease-in-out .8s infinite alternate}
+.beam.b1{left:calc(50% - 300px)}.beam.b2{left:calc(50% + 80px);background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.05) 60%,transparent);animation-delay:0s,1.4s;animation-direction:normal,alternate-reverse}
+.floor{position:absolute;left:50%;bottom:-120px;width:620px;height:240px;margin-left:-310px;border-radius:50%;background:radial-gradient(closest-side,rgba(129,216,41,.28),transparent)}
+@keyframes bin{from{opacity:0}}@keyframes sweep{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+.sign{position:relative;margin:6px 0 0;padding:26px 22px 24px;border-radius:26px;background:radial-gradient(120% 90% at 50% 0,#1D2614,#0B0F07);box-shadow:0 0 0 2px #2A3520 inset,0 20px 60px rgba(129,216,41,.18);animation:zoom .7s cubic-bezier(.2,1.5,.4,1) .1s both}
+@keyframes zoom{from{transform:scale(.55);opacity:0}}
+.sign.shake{animation:shake .45s ease-out}@keyframes shake{20%{transform:translate(-5px,2px) rotate(-1deg)}45%{transform:translate(4px,-2px) rotate(.8deg)}70%{transform:translate(-2px,1px)}}
+.bulbs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bulbs rect{fill:none;stroke-linecap:round;stroke-width:6}
+.bulbs .d{stroke:#3A4A28;stroke-dasharray:0 16}
+.bulbs .l{stroke:#E9FFC9;stroke-dasharray:0 48;filter:drop-shadow(0 0 4px #81D829);animation:chase 1.2s linear infinite}
+@keyframes chase{to{stroke-dashoffset:-48}}
+.hero h1{position:relative;font-size:clamp(34px,10vw,44px);font-weight:800;line-height:1.06;color:#fff}
+.w{display:inline-block;animation:pop .45s cubic-bezier(.2,1.8,.4,1) both;animation-delay:var(--d)}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+.slam{display:inline-block;margin-top:4px;animation:slam .5s cubic-bezier(.5,0,.6,1.4) .95s both}
+@keyframes slam{0%{transform:scale(2.6) rotate(-4deg);opacity:0}60%{transform:scale(.94);opacity:1}}
+.hero .slam mark{box-shadow:0 0 28px rgba(129,216,41,.55)}
+.hero .sub{position:relative;font-size:22px;font-weight:700;margin:12px 0 0;letter-spacing:-.02em;color:#CFE9B0;animation:up .5s ease-out 1.45s both}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.fan{position:relative;height:236px;margin:26px 0 22px}
+.fan .m{position:absolute;left:50%;top:14px;width:240px;height:184px;margin-left:-120px;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.45);animation:deal .6s cubic-bezier(.2,1.2,.4,1) both}
+.fan .m1{background:#F9CCF0;transform:rotate(-11deg) translate(-38px,8px);animation-delay:1.55s}
+.fan .m2{background:#D0F5FE;transform:rotate(9deg) translate(40px,4px);animation-delay:1.7s}
+.fan .m3{background:#fff;color:#111;padding:16px 18px;height:auto;min-height:184px;transform:rotate(-2deg);animation:deal .6s cubic-bezier(.2,1.2,.4,1) 1.85s both,bob 3s ease-in-out 2.5s infinite alternate}
+@keyframes deal{from{transform:translateY(160px) rotate(25deg) scale(.7);opacity:0}}
+@keyframes bob{from{transform:rotate(-2deg)}to{transform:rotate(1deg) translateY(-6px)}}
+.m3 small{font:600 11px Sora,system-ui,sans-serif;color:#8A8F84}.m3 b{display:block;font:800 26px/1.1 Sora,system-ui,sans-serif;letter-spacing:-.03em;margin:2px 0 8px}
+.mty{margin:0 0 8px;background:#111;color:#fff;border-radius:10px;padding:7px 10px;font:800 14px Sora,system-ui,sans-serif}
+.mr{display:grid;grid-template-columns:6.6em 1fr;gap:8px;margin:0;padding:6px 0;border-top:1px solid #ECEFE7;font:600 11.5px/1.3 Sora,system-ui,sans-serif;color:#111}.mr span{font-weight:500;color:#7A8072}
+.hero .pri{position:relative;animation:up .5s ease-out 2.2s both,glow 1.8s ease-in-out 2.8s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(129,216,41,.18),0 0 34px rgba(129,216,41,.55)}}
+.hint{text-align:center;font:600 13px Sora,system-ui,sans-serif;color:#9DB287;margin:12px 0 0;animation:up .5s ease-out 2.35s both}
+.link{display:block;margin:10px auto 0;background:none;border:0;color:#9DB287;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:44px;animation:up .5s ease-out 2.45s both}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall var(--t) cubic-bezier(.3,.6,.5,1) var(--dl) forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+</style>
+<section id="intro" class="hero">
+  <div class="beams" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><i class="floor"></i></div>
+  <div class="sign" id="sign">
+    <svg class="bulbs" id="bulbs" aria-hidden="true"><rect class="d" rx="22"/><rect class="l" rx="22"/></svg>
+    <h1><span class="w" style="--d:.35s">Tu</span> <span class="w" style="--d:.5s">jaanta</span> <span class="w" style="--d:.65s">nahi</span><br><span class="slam"><mark>main kaun hoon</mark></span></h1>
+    <p class="sub">Toh sabko bata do.</p>
+  </div>
+  <div class="fan" aria-hidden="true"><div class="m m1"></div><div class="m m2"></div>
+    <div class="m m3"><small>Know Your</small><b id="introName"></b><p class="mty">🧹 Perfect Planner</p><p class="mr"><span>To partner</span>Don’t leave socks on the floor.</p></div></div>
+  <button class="btn pri" id="start">Make my KYC</button>
+  <p class="hint">6 questions · 1 minute</p>
+  <button class="link" id="demo">Preview: what your friends see</button>
+</section>
+
+<style>
+.nmc{margin:6px 0 20px;transform:rotate(-1.5deg)}.nmc .card{box-shadow:0 14px 30px rgba(0,0,0,.1)}
+.name{width:100%;min-height:56px;font-size:18px;font-weight:600;padding:0 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.name:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 4px rgba(129,216,41,.3)}
+#nameS .btn{margin-top:14px}
+</style>
+<section id="nameS" hidden>
+  <h2 class="ttl">First, <mark>your name.</mark></h2>
+  <div class="nmc"><div class="card" style="background:#D0F5FE"><div class="sheet"><div class="kn" style="margin-top:0">Know Your</div><h3 id="nmLive">???</h3></div></div></div>
+  <label class="lab" for="cn">Your name</label>
+  <input class="name" id="cn" maxlength="14" autocomplete="given-name" placeholder="Your name">
+  <button class="btn pri" id="cgo" disabled>Start</button>
+</section>
+
+<style>
+.qn{font:600 13px Sora,system-ui,sans-serif;color:var(--mut);margin:4px 0 8px}
+.qt{font-size:clamp(24px,7vw,30px);font-weight:800;line-height:1.14;min-height:2.3em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.opt{min-height:88px;border-radius:22px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;font:600 15px/1.25 Sora,system-ui,sans-serif;transition:transform .12s,background .15s,opacity .15s}
+.opt span{font-size:26px;line-height:1}.opt:active{transform:scale(.96)}
+.opt.sel,.opt.ok{background:var(--g);border-color:var(--g);color:#000}.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.opts.done .opt:not(.ok):not(.no){opacity:.35}
+.pairs{grid-template-columns:1fr;gap:16px}.pr p{margin:0 0 8px;font:700 17px Sora,system-ui,sans-serif}
+.pr>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pb{min-height:58px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Sora,system-ui,sans-serif;display:flex;align-items:center;gap:8px;padding:0 14px;text-align:left}
+.pb span{font-size:22px}.pb.sel,.pb.ok{background:var(--g);border-color:var(--g);color:#000}.pb.no{background:var(--red);border-color:var(--red);color:#fff}
+#pgo{margin-top:4px}
+.doors .dr{min-height:150px;padding:22px 10px 16px;align-items:center;justify-content:center}
+.door{position:relative;display:block;width:58%;aspect-ratio:3/4.6;border-radius:10px 10px 3px 3px;border:5px solid #6B4A2B;font-style:normal}
+.door::after{content:"";position:absolute;right:12%;top:52%;width:8px;height:8px;border-radius:50%;background:#E8C547}
+.door b{position:absolute;font-size:18px;line-height:1;font-weight:400}
+.d0{background:#1A1033;border-color:#FF4FD8;box-shadow:0 0 14px #FF4FD8,inset 0 0 12px #81D829}
+.d1{background:#A0703F}.d2{background:#E9EEF2;border-color:#9AA7B1}.d3{background:#F2A65A}.d4{background:#F7B7D2;border-color:#C2185B}.d5{background:#5AA9E6;border-color:#2F6E9E}
+.np{position:absolute;left:50%;top:22%;width:46%;height:12%;transform:translateX(-50%);background:#fff;border:2px solid #9AA7B1;border-radius:3px}
+.react{min-height:60px;margin:20px 0 0;font:700 20px/1.3 Sora,system-ui,sans-serif;text-align:center}.react small{display:block;font:500 15px Sora,system-ui,sans-serif;color:var(--mut)}
+</style>
+<section id="quiz" hidden>
+  <p class="qn" id="qn"></p>
+  <h2 class="qt" id="qt"></h2>
+  <div class="opts" id="opts"></div>
+  <p class="react" id="react" aria-live="polite"></p>
+</section>
+
+<style>
+.card{border-radius:28px;padding:10px;box-shadow:0 20px 44px rgba(0,0,0,.12)}
+.sheet{background:#fff;color:#111;border-radius:20px;padding:20px 20px 14px}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center}.sheet .hd svg{height:15px;width:auto;color:#111}
+.sheet .ed{font:600 12px Sora,system-ui,sans-serif;color:#5C6652}
+.sheet .kn{font:600 13px Sora,system-ui,sans-serif;color:#8A8F84;margin:22px 0 2px}
+.sheet h3{margin:0 0 16px;font:800 clamp(32px,9.6vw,40px)/1.02 Sora,system-ui,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+.sheet h3::after{content:"";display:block;width:44px;height:6px;border-radius:3px;background:var(--g);margin-top:12px}
+.sheet h3{font-size:clamp(26px,7.6vw,30px);margin-bottom:14px}.sheet h3::after{display:none}
+.ty{background:#111;color:#fff;border-radius:16px;padding:16px}
+.ty small{font:600 12px Sora,system-ui,sans-serif;color:#A6E66D}.ty b{display:block;font:800 clamp(24px,7.4vw,30px)/1.08 Sora,system-ui,sans-serif;letter-spacing:-.03em;margin:4px 0 6px}
+.ty p{margin:0;font:500 14px/1.4 Sora,system-ui,sans-serif;color:#D9DED3}
+.tb{display:grid;gap:7px;margin:14px 0 4px}.tb div{display:grid;grid-template-columns:9.6em 1fr 2.6em;gap:8px;align-items:center;font:600 12px Sora,system-ui,sans-serif}
+.tb i{height:8px;border-radius:4px;background:#EEF2E8;overflow:hidden}.tb u{display:block;height:100%;background:var(--g);border-radius:4px}.tb em{font-style:normal;text-align:right;color:#5C6652}
+.blk{border-top:1px solid #ECEFE7;padding:12px 0 2px;margin-top:10px}.blk small{display:block;font:600 12px Sora,system-ui,sans-serif;color:#7A8072;margin-bottom:4px}
+.blk p{margin:0;font:700 16px/1.35 Sora,system-ui,sans-serif}.blk ol{margin:0;padding-left:20px;font:600 15px/1.4 Sora,system-ui,sans-serif}.blk li+li{margin-top:6px}.blk li::marker{font-weight:800;color:#4E9406}
+.hw p{background:#F1FFD9;border-radius:12px;padding:10px 12px;margin-top:2px}
+.locked .body{filter:blur(8px);user-select:none}
+.sheet .ft{margin:8px 0 0;font:600 12px Sora,system-ui,sans-serif;color:#8A8F84;text-align:center}
+.new{animation:rise .6s cubic-bezier(.2,.9,.3,1.1) both}@keyframes rise{from{transform:translateY(30px) scale(.96);opacity:0}}
+</style>
+
+<style>
+.sendh{margin:0 0 10px;font:700 15px Sora,system-ui,sans-serif;color:var(--mut)}
+.send{display:grid;gap:8px}
+.sr{display:flex;align-items:center;gap:8px;border-radius:20px;padding:8px 8px 8px 6px;color:#111;box-shadow:0 0 0 0 #000;transition:box-shadow .15s}
+.sr.on{box-shadow:0 0 0 3px #000}
+.sp{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;border:0;background:none;color:#111;font:700 17px Sora,system-ui,sans-serif;text-align:left;padding:0 8px}
+.sp span{font-size:24px}.sp small{font:500 12px Sora,system-ui,sans-serif;color:#5C6652;margin-left:auto}
+.sb{flex:none;display:grid;place-items:center;min-width:96px;min-height:48px;border-radius:999px;background:#000;color:#fff;font:700 14px Sora,system-ui,sans-serif;text-decoration:none;padding:0 16px}
+.sb.sent{background:#fff;color:#2E6B00}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.tab{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 13px Sora,system-ui,sans-serif;padding:0 4px}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sendh{margin-top:26px!important}
+.acts{margin-top:14px}
+</style>
+<section id="result" hidden>
+  <h2 class="ttl">Your KYC is <mark>ready.</mark></h2>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Preview the card for"></div>
+  <div id="pv"></div>
+  <h3 class="sendh">Send it to</h3>
+  <div class="send" id="send"></div>
+  <div class="acts"><button class="btn ghost" id="try">Play as a friend</button></div>
+</section>
+
+<style>
+.gl h1{font-size:clamp(28px,8.4vw,36px);font-weight:800;line-height:1.08;margin-bottom:18px}
+.peek{max-height:250px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent);margin-bottom:6px}
+.peek .card{box-shadow:none}
+.lab{font:600 14px Sora,system-ui,sans-serif;margin:14px 0 8px;display:block}
+.name{width:100%;min-height:56px;font-size:18px;font-weight:600;padding:0 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.name:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 4px rgba(129,216,41,.3)}
+.ph{display:flex;gap:8px}.ph span{display:grid;place-items:center;padding:0 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;font-size:18px}
+.err{min-height:18px;margin:5px 2px 0;font-size:13px;color:var(--red)}
+.gl .btn{margin-top:10px}.fine{font-size:12px;color:var(--mut);text-align:center;margin:10px 0 0}
+</style>
+<section id="gland" class="gl" hidden>
+  <h1 id="glT"></h1>
+  <div class="peek" id="glCard" aria-hidden="true"></div>
+  <label class="lab" for="fn">Your name</label>
+  <input class="name" id="fn" maxlength="14" autocomplete="given-name" placeholder="Your name">
+  <p class="err" id="eFn"></p>
+  <label class="lab" for="fp" style="margin-top:4px">Phone number</label>
+  <div class="ph"><span>+91</span><input class="name" id="fp" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number"></div>
+  <p class="err" id="eFp"></p>
+  <button class="btn pri" id="gstart">Start guessing</button>
+  <p class="fine">By continuing, you agree to hear from Kiwi.</p>
+</section>
+
+<style>
+.sc{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 20px}
+.sc h2{font-size:28px;font-weight:800;line-height:1.12}
+.sc .num{flex:none;font:800 64px/1 Sora,system-ui,sans-serif;letter-spacing:-.05em}.sc .num small{font-size:24px;color:var(--mut);letter-spacing:0}
+.turn{margin-top:26px;text-align:center}
+.turn h3{margin:0 0 16px;font:800 24px/1.15 Sora,system-ui,sans-serif;letter-spacing:-.03em}
+.turn .ghost{margin-top:10px}
+</style>
+<section id="gscore" hidden>
+  <div class="sc"><h2 id="scH"></h2><div class="num" id="scN"></div></div>
+  <div id="scCard"></div>
+  <div class="turn"><h3>Ab tu bata, <mark>tu kaun hai?</mark></h3><button class="btn pri" id="mine">Make my KYC</button>
+    <button class="btn ghost" id="backMine" hidden>Back to my KYC</button></div>
+</section>
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P0=new URLSearchParams(location.search);
+const APP_NAME=(P0.get('user')||'').trim().slice(0,14); // in the Kiwi app, the logged-in name is passed as ?user=
+
+const AK=['partner','friends','family','work'];
+const AUD={partner:{e:'❤️',l:'Partner',c:'#FAEBD3',ed:'Partner edition',hi:'Jaan'},friends:{e:'🤙',l:'Friends',c:'#D0F5FE',ed:'Friends edition',hi:'Guys'},
+ family:{e:'🏠',l:'Family',c:'#F9CCF0',ed:'Family edition',hi:'Family'},work:{e:'💼',l:'Team',c:'#E2CFFC',ed:'Team edition',hi:'Team'}};
+// Six KYC types. A tap option scores 2 for its main type and 1 for its side type; each quick-round pick scores 1.
+// r: per group [partner, friends, family, team] → [what nobody tells you, rule 1, rule 2, rule 3]
+const TY={
+ C:{n:'Ekdum Bindaas',e:'🌪️',t:'Always late. Always fun. Never boring.',r:[
+  ['Has said “5 minutes” while still in bed.','Tell them the movie starts 30 minutes early.','Keys missing? Check the fridge.','They forget dates. They never forget you.'],
+  ['Has left a party without telling anyone.','Give them the wrong time. On purpose.','Never give them the tickets.','Every trip ends with a crazy story.'],
+  ['Their room is a mess. They know where everything is.','Don’t clean their room. Things will go missing.','Call two times. The phone is on silent.','Remind them about the function. Two times.'],
+  ['Has joined a meeting from an auto.','Give them the deadline 2 days early.','Their best ideas come at midnight.','No meetings before 10am.']]},
+ J:{n:'Jugaad King/Queen',e:'🛠️',t:'Has a trick for every problem. And a cashback for every bill.',r:[
+  ['Checks the offers before the menu. Even on a date.','Let them choose the place. There is an offer.','Take the gift. Don’t ask the price.','Don’t book anything. They know a cheaper way.'],
+  ['Knows someone who knows someone. For everything.','Need tickets? Call them first.','Let them split the bill.','Don’t throw anything away. They will fix it.'],
+  ['The reason Papa’s phone still works.','Every OTP problem goes to them.','Ask them before you buy anything.','Keep the old charger. They have a use for it.'],
+  ['Knows a shortcut for everything.','Stuck? Ask them before IT.','Team lunch? Ask them for the discount code.','Your 2-day work becomes their 2-hour work.']]},
+ S:{n:'Bada Dil',e:'🧸',t:'Acts strong. Cries at ads.',r:[
+  ['Still has screenshots of your first chat.','“I’m fine” means bring chai and sit with them.','Remember small things. They do.','Never say “you think too much”.'],
+  ['Still thinks about one embarrassing moment from years ago.','Reply to their messages. Even a 👍 helps.','Don’t make plans without them.','Praise them. They will never ask.'],
+  ['Still has the card you made in school.','Call just to say hi. It makes their day.','Never compare them with cousins.','Send old family photos on the group.'],
+  ['Says yes to work even when busy.','Ask if they are okay. They won’t tell you.','Thank them in front of the team.','No feedback on Friday night.']]},
+ M:{n:'Show Stopper',e:'✨',t:'When they walk in, everyone notices.',r:[
+  ['Practises fights in the bathroom. And wins.','Take 20 photos. Smile in all of them.','Praise the outfit before they ask.','Never post a photo without asking them.'],
+  ['Checks who saw their status within 5 minutes.','Laugh at their joke. Even the third time.','Let them order for everyone.','Always tag them in photos.'],
+  ['Has already planned their own sangeet dance.','Let them speak at every function.','Watch their full dance video.','Tell relatives about their success. Loudly.'],
+  ['Practises presentations in front of the mirror.','Give them the mic. Then relax.','Give them credit by name.','Never say “keep it simple”.']]},
+ F:{n:'Foodie No. 1',e:'🍛',t:'Thinks about food. Talks about food. Dreams about food.',r:[
+  ['Judged your food order on the first date.','Order extra fries. They will eat yours.','Don’t say “not hungry” and then eat theirs.','The way to their heart is through food.'],
+  ['Has a list of food places for every mood.','Let them choose the restaurant. Always.','Ask before taking food from their plate.','Carry snacks on every trip.'],
+  ['Can tell when Mummy changes the masala.','Don’t eat the last laddoo.','Pack ghar ka khana when they leave.','Never say “let’s skip dinner”.'],
+  ['Knows the canteen menu for the whole week.','Bring samosas to serious meetings.','Never keep a meeting at lunch time.','Share your snacks. They will remember.']]},
+ Q:{n:'Perfect Planner',e:'🧹',t:'Everything has a place. And a plan.',r:[
+  ['Has folded your clothes again after you folded them.','Don’t leave socks on the floor.','Close the toothpaste cap.','Plan changing? Tell them one day before.'],
+  ['Made a packing list for the trip. Nobody used it.','Return their money on time. They remember.','Don’t be late. They are already there.','They plan the trip. You follow the plan.'],
+  ['Notices when the sugar box moves a little.','Don’t change where the sugar is kept.','Trips are planned to the minute. Don’t be late.','Put the scissors back in the same drawer.'],
+  ['Has an Excel sheet for everything.','Follow the timeline. They made it.','Name your files properly.','Agenda first. Meeting later.']]}
+};
+const HEAD=['You’re dating a','Your friend is a','Your family’s very own','You work with a'];
+const RULES=['Rules for dating {n}','Rules for being {n}’s friend','Rules for living with {n}','Rules for working with {n}'];
+const TO=['To your partner','To your friends','To your family','To your team'];
+// me: asked once to the creator · you: asked to a friend ({n} = creator)
+// tap questions o: [emoji, option, main type, side type] · pair: three this-or-that picks · door: picture options
+const Q=[
+ {me:'The last piece of pizza is left. You…',you:'The last piece of pizza is left. {n}…',o:[
+  ['🍕','Take it. No talking.','F','C'],['🔪','Cut it into equal parts','Q','J'],['🙏','Offer it, hope they say no','S','F'],
+  ['🤫','Already ate it. Nobody saw.','C','F'],['📸','Click a photo first','M','F'],['💰','“Whoever pays, eats”','J','M']]},
+ {me:'Auto driver asks ₹200. Meter says ₹80. You…',you:'Auto driver asks {n} for ₹200. Meter says ₹80. {n}…',o:[
+  ['😇','Pay ₹200. No fight.','S','M'],['🗣️','Bargain to ₹120','J','M'],['📱','Already booked a cab','Q','J'],
+  ['🚶','Walk. “It’s close only.”','C','J'],['📞','Call a friend on speaker','M','C'],['🍬','Talk sweetly. Pay ₹100.','S','J']]},
+ {me:'At a shaadi, a relative asks: “What’s your salary?” You…',you:'At a shaadi, a relative asks {n}: “What’s your salary?” {n}…',o:[
+  ['😄','“Enough for golgappe”','C','F'],['🔄','Ask about their son’s job','M','J'],['🍛','Run to the food counter','F','C'],
+  ['🧾','Tell the exact amount','Q','S'],['📞','Pretend a call came','J','C'],['👩','“Ask Mummy”','S','M']]},
+ {me:'Payment failed, but money is cut from your account. You…',you:'{n}’s payment failed, but money is cut. {n}…',o:[
+  ['📸','Screenshot. Complaint in 1 minute.','Q','J'],['😰','Tension. Call everyone.','S','M'],['⏳','Wait. It will come back.','C','S'],
+  ['🛠️','Already know the fix','J','Q'],['📢','Complain loudly everywhere','M','C'],['🔁','Pay again anyway','C','S']]},
+ {me:'Friends’ group is silent for 3 days. You…',you:'The group is silent for 3 days. {n}…',o:[
+  ['😂','Send a funny video','M','C'],['📅','Post a plan with date and time','Q','M'],['😟','Think everyone is angry with you','S','Q'],
+  ['🤷','Didn’t even notice','C','F'],['🍕','“When are we meeting?” + food photo','F','S'],['🏷️','Share a discount deal','J','F']]},
+ {kind:'pair',me:'Quick round. Pick one each.',you:'Quick round. Guess {n}’s 3 answers.',p:[
+  {q:'On time or late?',o:[['⏰','On time','Q'],['🐢','Always late','C']]},
+  {q:'Call or message?',o:[['📞','Call','S'],['💬','Message','J']]},
+  {q:'Plan or decide on the spot?',o:[['📋','Plan first','Q'],['🎲','On the spot','M']]}]}
+];
+const TOTAL=Q.reduce((s,q)=>s+(q.kind==='pair'?3:1),0);
+const N=Q.length,ai=a=>AK.indexOf(a),pickA=(v,a)=>Array.isArray(v)?v[ai(a)]:v;
+const YES=['Correct! 👀','Spot on.','You know it.','Yes!'],NO=['Nope 😬','Not quite.','Wrong.','Nah.'];
+const VERD=[[1,'You really know {n}. 🏆'],[.66,'Pretty close.'],[.33,'Hmm. Try harder.'],[0,'Tu jaanta nahi {n} kaun hai. 😅']];
+function typeOf(ans){const p={};Object.keys(TY).forEach(k=>p[k]=0);
+  ans.forEach((x,i)=>{const q=Q[i];if(q.kind==='pair'){q.p.forEach((pr,r)=>{p[pr.o[(x>>r)&1][2]]+=1});return}const o=q.o[x];p[o[2]]+=2;p[o[3]]+=1});
+  return Object.keys(TY).map(k=>({k,p:p[k]})).sort((a,b)=>b.p-a.p);}
+const LOGO=()=>$('logo').outerHTML.replace(' id="logo"','').replace('class="logo"','').replace(/ style="[^"]*"/,'');
+
+const me={n:APP_NAME,ans:[],web:!APP_NAME,sent:{}};
+const st={mode:'make',i:0,guess:[],cur:0};let G=null,busy=false;
+
+function show(id){['intro','nameS','quiz','result','gland','gscore'].forEach(s=>$(s).hidden=s!==id);document.body.classList.toggle('stage',id==='intro');
+  $('back').hidden=!(id==='nameS'||(id==='quiz'&&st.mode==='make'&&!me.fromFriend));$('bar').hidden=id!=='quiz';$('logo').style.display=id==='quiz'?'none':'';window.scrollTo(0,0);}
+
+function cardHtml(P,a,cls){const A=AUD[a],i=ai(a),T=typeOf(P.ans),ty=TY[T[0].k],top=T.slice(0,3),sum=top.reduce((s,x)=>s+x.p,0)||1;
+  const pc=top.map(x=>Math.round(x.p/sum*100));pc[pc.length-1]+=100-pc.reduce((s,x)=>s+x,0);
+  return `<div class="card ${cls||''}" style="background:${A.c}"><div class="sheet">
+   <div class="hd">${LOGO()}<span class="ed">${A.ed}</span></div>
+   <div class="kn">Know Your</div><h3>${esc(P.n)}</h3>
+   <div class="body">
+    <div class="ty"><small>${HEAD[i]}</small><b>${ty.n} <span>${ty.e}</span></b><p>${ty.t}</p></div>
+    <div class="tb">${top.map((x,j)=>`<div><span>${TY[x.k].n}</span><i><u style="width:${pc[j]}%"></u></i><em>${pc[j]}%</em></div>`).join('')}</div>
+    <div class="blk"><small>What nobody tells you</small><p>${ty.r[i][0]}</p></div>
+    <div class="blk"><small>${RULES[i].replace('{n}',esc(P.n))}</small><ol>${ty.r[i].slice(1).map(l=>`<li>${l}</li>`).join('')}</ol></div>
+   </div>
+   <p class="ft">Tu jaanta nahi main kaun hoon</p></div></div>`;}
+
+// ----- creator: answer once -----
+$('introName').textContent=me.n||'???';
+const begin=()=>{st.mode='make';st.i=0;me.ans=[];me.sent={};show('quiz');renderQ();};
+$('start').onclick=()=>{if(me.n){begin();return}show('nameS');setTimeout(()=>$('cn').focus(),50)};
+$('cn').oninput=()=>{const v=$('cn').value.trim();$('nmLive').textContent=v||'???';$('cgo').disabled=!v};
+$('cgo').onclick=()=>{me.n=$('cn').value.trim();if(me.n)begin()};
+$('cn').onkeydown=e=>{if(e.key==='Enter')$('cgo').click()};
+function renderQ(){const q=Q[st.i];busy=false;st.pick=[null,null,null];
+  $('bar').innerHTML=Q.map((_,i)=>`<i class="${i<=st.i?'on':''}"></i>`).join('');
+  $('qn').textContent=`${st.i+1} of ${N}`;
+  $('qt').textContent=(st.mode==='make'?q.me:q.you).split('{n}').join(st.mode==='make'?'':G.n);
+  $('react').innerHTML='';
+  if(q.kind==='pair'){$('opts').className='opts pairs';
+    $('opts').innerHTML=q.p.map((pr,r)=>`<div class="pr"><p>${pr.q}</p><div>${pr.o.map((o,j)=>`<button type="button" class="pb" data-r="${r}" data-j="${j}"><span>${o[0]}</span>${o[1]}</button>`).join('')}</div></div>`).join('')
+      +`<button type="button" class="btn pri" id="pgo" disabled>${st.mode==='make'?'Next':'Check'}</button>`;return}
+  $('opts').className='opts'+(q.kind==='door'?' doors':'');
+  $('opts').innerHTML=q.o.map(([e,t],i)=>q.kind==='door'
+    ?`<button type="button" class="opt dr" data-i="${i}" aria-label="${t}"><i class="door d${i}" aria-hidden="true">${e}</i></button>`
+    :`<button type="button" class="opt" data-i="${i}"><span>${e}</span>${esc(t)}</button>`).join('');}
+$('opts').onclick=e=>{if(busy)return;const q=Q[st.i];
+  if(q.kind==='pair'){const pb=e.target.closest('.pb');
+    if(pb){const r=+pb.dataset.r;st.pick[r]=+pb.dataset.j;$('opts').querySelectorAll(`.pb[data-r="${r}"]`).forEach(x=>x.classList.toggle('sel',x===pb));$('pgo').disabled=st.pick.includes(null);return}
+    if(!e.target.closest('#pgo'))return;busy=true;const v=st.pick.reduce((s,j,r)=>s|(j<<r),0);
+    if(st.mode==='make'){me.ans[st.i]=v;setTimeout(nextQ,200);return}
+    const right=G.ans[st.i];let c=0;st.guess[st.i]=v;
+    q.p.forEach((pr,r)=>{const rj=(right>>r)&1;$('opts').querySelectorAll(`.pb[data-r="${r}"]`).forEach((x,j)=>{x.classList.remove('sel');if(j===rj)x.classList.add('ok');else if(j===st.pick[r])x.classList.add('no')});if(st.pick[r]===rj)c++});
+    st.pts+=c;$('pgo').hidden=true;$('react').textContent=c===3?'All 3 right! 👀':`${c} of 3 right`;setTimeout(nextQ,1700);return}
+  const b=e.target.closest('.opt');if(!b)return;busy=true;const i=+b.dataset.i;
+  if(st.mode==='make'){b.classList.add('sel');me.ans[st.i]=i;setTimeout(nextQ,260);return}
+  const right=G.ans[st.i],r=Math.floor(Math.random()*YES.length);st.guess[st.i]=i;
+  $('opts').classList.add('done');$('opts').children[right].classList.add('ok');
+  if(i===right){st.pts++;$('react').textContent=YES[r]}
+  else{b.classList.add('no');$('react').innerHTML=`${NO[r]}<small>${esc(q.o[right][1])}</small>`}
+  setTimeout(nextQ,1400);};
+function nextQ(){if(st.i<N-1){st.i++;renderQ();return}st.mode==='make'?(showMine(0),boom()):showScore();}
+$('back').onclick=()=>{if(!$('nameS').hidden){show('intro');return}if(st.i>0){st.i--;renderQ()}else show(APP_NAME?'intro':'nameS');};
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ----- creator result: one set of answers, four editions -----
+const AG={partner:'p',friends:'f',family:'h',work:'t'};
+function shareLink(a){const u=new URL(location.href.split('#')[0].split('?')[0]);u.search=new URLSearchParams({n:me.n,g:AG[a],a:me.ans.join('')}).toString();return u.toString();}
+function showMine(keep){keep=+keep||0;
+  $('send').innerHTML=AK.map((a,i)=>`<div class="sr" data-i="${i}" style="background:${AUD[a].c}"><button type="button" class="sp" data-i="${i}" aria-label="Show ${AUD[a].l} card"><span>${AUD[a].e}</span>${AUD[a].l}</button><a class="sb${me.sent[a]?' sent':''}" data-a="${a}" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${AUD[a].hi}, tu jaanta nahi main kaun hoon 😎\nGuess my answers 👇\n${shareLink(a)}`)}">${me.sent[a]?'Sent ✓':'Send'}</a></div>`).join('');
+  $('tabs').innerHTML=AK.map((a,i)=>`<button type="button" class="tab" role="tab" data-i="${i}">${AUD[a].e} ${AUD[a].l}</button>`).join('');
+  show('result');sel(keep,true);}
+function sel(i,first){st.cur=i;const a=AK[i];[...$('tabs').children].forEach((t,j)=>t.setAttribute('aria-selected',j===i));$('pv').innerHTML=cardHtml(me,a,first?'new':'');}
+$('send').onclick=e=>{const s=e.target.closest('.sb');if(s){me.sent[s.dataset.a]=1;s.classList.add('sent');s.textContent='Sent ✓';return}
+  const p=e.target.closest('.sp');if(p){sel(+p.dataset.i);$('tabs').scrollIntoView({behavior:calm?'auto':'smooth'})}};
+$('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t)sel(+t.dataset.i)};
+$('try').onclick=()=>openGuess({n:me.n,a:AK[st.cur],ans:[...me.ans]},true);
+
+// ----- friend: name + number first, then guess -----
+function openGuess(P,preview){G=Object.assign({preview},P);
+  $('glT').innerHTML=`How well do you know <mark>${esc(P.n)}?</mark>`;$('glCard').innerHTML=cardHtml(P,P.a,'locked');
+  $('fn').value='';$('fp').value='';$('eFn').textContent=$('eFp').textContent='';show('gland');}
+$('fp').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);$('eFp').textContent=''};
+$('fn').oninput=()=>$('eFn').textContent='';
+function startGuess(){const n=$('fn').value.trim(),p=$('fp').value;let ok=true;
+  if(!n){$('eFn').textContent='Add your name.';ok=false}
+  if(!/^[6-9]\d{9}$/.test(p)){$('eFp').textContent='Enter a valid 10-digit number.';ok=false}
+  if(!ok)return;G.fn=n;G.fp=p;st.mode='guess';st.i=0;st.guess=[];st.pts=0;show('quiz');renderQ();}
+$('gstart').onclick=startGuess;['fn','fp'].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter')startGuess()});
+function showScore(){const s=st.pts,v=VERD.find(x=>s/TOTAL>=x[0]-1e-9);
+  $('scN').innerHTML=`${s}<small>/${TOTAL}</small>`;$('scH').textContent=v[1].replace('{n}',G.n);
+  $('scCard').innerHTML=cardHtml(G,G.a,'new');$('backMine').hidden=!G.preview;show('gscore');}
+// the friend makes their own on the web: we already have their name and number
+$('mine').onclick=()=>{me.n=G.fn;me.fromFriend=true;begin();};
+$('backMine').onclick=()=>showMine(ai(G.a));
+
+// game-show intro: bulb frame follows the sign's size, confetti on the slam
+const sizeBulbs=()=>{const s=$('sign');$('bulbs').querySelectorAll('rect').forEach(x=>{x.setAttribute('x',5);x.setAttribute('y',5);x.setAttribute('width',Math.max(0,s.offsetWidth-10));x.setAttribute('height',Math.max(0,s.offsetHeight-10))})};
+const bulbRO=new ResizeObserver(sizeBulbs);bulbRO.observe($('sign'));
+function boom(){if(calm)return;
+    const C=['#81D829','#F9CCF0','#D0F5FE','#E2CFFC','#FAEBD3','#fff'],box=document.createElement('div');box.className='conf';box.setAttribute('aria-hidden','true');
+    box.innerHTML=Array.from({length:48},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%C.length]};--x:${(Math.random()*160-80).toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg;--t:${(1.6+Math.random()*1.4).toFixed(2)}s;--dl:${(Math.random()*.35).toFixed(2)}s"></i>`).join('');
+    document.body.appendChild(box);setTimeout(()=>box.remove(),3600);}
+if(!calm)setTimeout(()=>{$('sign').classList.add('shake');boom()},1200);
+
+// a shared link (?n=Name&g=p|f|h|t&a=7 digits) opens straight into guessing
+{const n=(P0.get('n')||'').trim().slice(0,14),g=Object.keys(AG).find(k=>AG[k]===P0.get('g')),a=P0.get('a')||'';
+ if(n&&g&&/^[0-7]{6}$/.test(a))openGuess({n,a:g,ans:[...a].map(Number)},false);}
+$('demo').onclick=()=>openGuess({n:'Priya',a:'friends',ans:[0,1,2,3,0,5]},false);
+}
+</script>
+</body>
+</html>
